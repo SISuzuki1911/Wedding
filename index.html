@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Wedding Party Invitation</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/shippori-mincho@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/shippori-mincho@5/600.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/zen-kaku-gothic-new@5/400.css">
+<style>
+  :root{
+    --night:#6b4560; --night2:#7d5372; --cream:#fcf7f6; --paper:#fffdfc;
+    --ink:#2b2b33; --muted:#6d6a66; --gold:#c07a8c; --sakura:#e3aab4; --line:#eedfe1;
+    --mincho:"Shippori Mincho","Hiragino Mincho ProN","Yu Mincho",serif;
+    --gothic:"Zen Kaku Gothic New","Hiragino Sans","Yu Gothic",sans-serif;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{background:var(--cream);color:var(--ink);font-family:var(--gothic);line-height:1.8;-webkit-font-smoothing:antialiased}
+
+  .hero{position:relative;min-height:100svh;background:linear-gradient(180deg,#fdf3f4 0%,#f9e2e7 55%,#f1d3dc 100%);color:#4a3442;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+  #petals{z-index:3;position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+  .hero-inner{position:relative;z-index:2;padding:0 24px 140px}
+  .eyebrow{font-family:var(--mincho);letter-spacing:.4em;font-size:12px;color:var(--gold);margin:0 0 28px}
+  .names{font-family:var(--mincho);font-weight:600;font-size:clamp(30px,8vw,52px);letter-spacing:.12em;margin:0;line-height:1.4}
+  .names .amp{color:var(--gold);font-weight:400;margin:0 .3em}
+  .date{font-family:var(--mincho);letter-spacing:.3em;margin:24px 0 0;font-size:15px}
+  .place{font-size:12px;letter-spacing:.3em;opacity:.75;margin:6px 0 0}
+  .skyline{position:absolute;left:0;right:0;bottom:0;z-index:1;width:100%;height:clamp(260px,42vh,400px);display:block}
+  .scroll{position:absolute;bottom:14px;left:50%;transform:translateX(-50%);z-index:3;font-size:11px;letter-spacing:.3em;color:#fff;opacity:.85}
+
+  section{padding:72px 24px;max-width:640px;margin:0 auto}
+  .sec-title{font-family:var(--mincho);text-align:center;letter-spacing:.35em;font-size:13px;color:var(--gold);margin:0 0 6px}
+  .sec-sub{font-family:var(--mincho);text-align:center;font-size:20px;letter-spacing:.15em;margin:0 0 36px}
+
+  .letter{background:var(--paper);border:1px solid var(--line);border-radius:4px;padding:40px 16px;display:flex;overflow-x:auto;position:relative;direction:rtl}
+  .letter::before{content:"";position:absolute;inset:8px;border:1px solid var(--line);pointer-events:none}
+  .tategaki{writing-mode:vertical-rl;font-family:var(--mincho);font-size:clamp(12.5px,3.35vw,17px);line-height:1.8;letter-spacing:.1em;height:440px;margin:0 auto;direction:ltr;padding-left:6px}
+  .tategaki .sign{display:block;text-align:end;letter-spacing:.2em}
+  .tategaki .sign:first-of-type{margin-right:1.4em}
+
+  .countdown{display:flex;justify-content:center;gap:14px;margin:0 0 8px}
+  .cd{background:var(--paper);border:1px solid var(--line);border-radius:4px;min-width:72px;padding:14px 8px;text-align:center}
+  .cd b{display:block;font-family:var(--mincho);font-size:28px;font-weight:600;line-height:1.2}
+  .cd span{font-size:11px;color:var(--muted);letter-spacing:.2em}
+
+  .info{background:var(--paper);border:1px solid var(--line);border-radius:4px;padding:8px 24px}
+  .row{display:grid;grid-template-columns:72px 1fr;gap:12px;padding:18px 0;border-bottom:1px solid var(--line)}
+  .row:last-child{border-bottom:none}
+  .row dt{font-family:var(--mincho);color:var(--gold);letter-spacing:.2em;font-size:14px}
+  .row dd{margin:0;font-family:var(--mincho)}
+  .row small{display:block;font-family:var(--gothic);color:var(--muted);font-size:12px}
+  .btn-line{display:inline-block;margin-top:10px;font-size:13px;color:var(--ink);text-decoration:none;border:1px solid var(--ink);border-radius:999px;padding:6px 18px}
+
+  form{background:var(--paper);border:1px solid var(--line);border-radius:4px;padding:28px 22px}
+  .deadline{text-align:center;font-family:var(--mincho);margin:-20px 0 28px;font-size:14px}
+  .field{margin:0 0 22px}
+  .field>label,.field>.label{display:block;font-size:13px;font-weight:500;margin:0 0 8px;letter-spacing:.05em}
+  .req{color:#b5556a;font-size:11px;margin-left:6px}
+  input[type=text],input[type=tel],input[type=email],input[type=number],textarea,select{width:100%;font:inherit;font-size:16px;padding:10px 12px;border:1px solid #d9d1c2;border-radius:4px;background:#fff;color:var(--ink)}
+  textarea{min-height:96px;resize:vertical}
+  input:focus,textarea:focus,select:focus{outline:2px solid var(--gold);outline-offset:1px}
+  .choice{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .choice input{position:absolute;opacity:0;pointer-events:none}
+  .choice label{display:block;text-align:center;border:1px solid #d9d1c2;border-radius:4px;padding:16px 8px;cursor:pointer;font-family:var(--mincho);font-size:18px;letter-spacing:.2em;background:#fff;transition:all .15s}
+  .choice input:checked+label{background:var(--night);color:#f3eee4;border-color:var(--night)}
+  .choice input:focus-visible+label{outline:2px solid var(--gold);outline-offset:2px}
+  .err{color:#b5556a;font-size:12px;margin:6px 0 0;display:none}
+  .field.invalid .err{display:block}
+  .field.invalid input,.field.invalid .choice label{border-color:#b5556a}
+  .submit{width:100%;background:var(--night);color:#f3eee4;border:none;border-radius:999px;padding:16px;font-family:var(--mincho);font-size:16px;letter-spacing:.3em;cursor:pointer}
+  .submit:hover{background:var(--night2)}
+  .demo-note{font-size:11px;color:var(--muted);text-align:center;margin:12px 0 0}
+  .thanks{display:none;background:var(--paper);border:1px solid var(--line);border-radius:4px;padding:48px 24px;text-align:center;font-family:var(--mincho)}
+  .thanks p{margin:0 0 8px}
+  .thanks .big{font-size:22px;letter-spacing:.15em;margin-bottom:16px}
+
+  footer{background:var(--night);color:#f3eee4;text-align:center;padding:48px 24px;font-family:var(--mincho);letter-spacing:.2em;font-size:13px}
+  footer .names{font-size:22px}
+
+  .fade{opacity:0;transform:translateY(16px);transition:opacity .9s ease,transform .9s ease}
+  .fade.show{opacity:1;transform:none}
+  @media (max-width:380px){section{padding-left:16px;padding-right:16px}.letter{padding-left:8px;padding-right:8px}}
+  @media (prefers-reduced-motion:reduce){.fade{opacity:1;transform:none;transition:none}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <canvas id="petals" aria-hidden="true"></canvas>
+  <div class="hero-inner" style="padding-bottom:38vh">
+    <p class="eyebrow">WEDDING PARTY</p>
+    <h1 class="names"><span class="n1">Shu</span><span class="amp">&amp;</span><span class="n2">Momoko</span></h1>
+    <p class="date">2027.3.5 FRI</p>
+    <p class="place">MOTOMACHI ・ HAKODATE</p>
+  </div>
+  <svg class="skyline" viewBox="0 0 1200 380" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <path d="M0 380 L0 72 C250 56 450 60 600 56 C800 52 1000 60 1200 70 L1200 380 Z" fill="#c9dbb9"/>
+    <path d="M0 380 L0 104 C260 92 520 98 760 92 C960 88 1100 94 1200 100 L1200 380 Z" fill="#bcd2aa"/>
+    <path d="M0 380 L0 150 C300 140 640 146 900 138 C1040 134 1140 138 1200 142 L1200 380 Z" fill="#b1ca9d"/>
+    <path d="M0 380 L0 214 C280 204 600 210 900 202 C1060 198 1150 202 1200 206 L1200 380 Z" fill="#a6c08f"/>
+    <polygon id="moat" fill="#9fc3d6"/>
+    <polygon id="fort" fill="#c6d9ae" stroke="#e9f0de" stroke-width="2"/>
+    <g id="trees"></g>
+  </svg>
+  <div class="scroll">SCROLL</div>
+</header>
+
+<section class="fade">
+  <p class="sec-title">MESSAGE</p>
+  <p class="sec-sub">ごあいさつ</p>
+  <div class="letter">
+    <p class="tategaki">
+      少し遠い春を待ち望むこのごろ<br>
+      皆様いかがお過ごしでしょうか<br>
+      このたび私たちは結婚することになりました<br>
+      雪がとけて春の気配が感じられるころ<br>
+      二人の思い出がたくさん詰まった港町函館で<br>
+      ささやかなパーティーを開きます<br>
+      美味しい海の幸と 夜景のきらめく街の空気を<br>
+      大好きな皆様と一緒に楽しめたら嬉しいです<br>
+      堅苦しいことは抜きにして<br>
+      気軽にお越しいただければ幸いです<br>
+      <span class="sign">鈴木　修</span><span class="sign">高橋　桃子</span>
+    </p>
+  </div>
+</section>
+
+<section class="fade" style="padding-top:24px">
+  <p class="sec-title">COUNTDOWN</p>
+  <p class="sec-sub">当日まで</p>
+  <div class="countdown" id="countdown">
+    <div class="cd"><b id="cd-d">--</b><span>DAYS</span></div>
+    <div class="cd"><b id="cd-h">--</b><span>HOURS</span></div>
+    <div class="cd"><b id="cd-m">--</b><span>MIN</span></div>
+  </div>
+</section>
+
+<section class="fade">
+  <p class="sec-title">INFORMATION</p>
+  <p class="sec-sub">ご案内</p>
+  <dl class="info">
+    <div class="row"><dt>日時</dt><dd>2027年3月5日（金）<small>受付 11:30 ／ 開宴 12:00</small></dd></div>
+    <div class="row"><dt>会場</dt><dd>センティール・ラ・セゾン 函館山<small>北海道函館市元町3-29</small>
+      <a class="btn-line" href="https://www.google.com/maps/search/?api=1&amp;query=%E3%82%BB%E3%83%B3%E3%83%86%E3%82%A3%E3%83%BC%E3%83%AB%E3%83%BB%E3%83%A9%E3%83%BB%E3%82%BB%E3%82%BE%E3%83%B3%20%E5%87%BD%E9%A4%A8%E5%B1%B1%20%E5%87%BD%E9%A4%A8%E5%B8%82%E5%85%83%E7%94%BA3-29" target="_blank" rel="noopener">地図を開く</a></dd></div>
+    <div class="row"><dt>服装</dt><dd>平服でお越しください<small>3月の函館はまだ足元が滑りやすいので 歩きやすい靴がおすすめです</small></dd></div>
+  </dl>
+</section>
+
+<section class="fade" id="rsvp">
+  <p class="sec-title">RSVP</p>
+  <p class="sec-sub">ご出欠</p>
+  <p class="deadline">お手数ですが 2月5日までにご回答ください</p>
+
+  <form id="rsvp-form" novalidate>
+    <div class="field" data-field="attend">
+      <span class="label">ご出欠<span class="req">必須</span></span>
+      <div class="choice">
+        <input type="radio" name="attend" id="a-yes" value="ご出席"><label for="a-yes">ご出席</label>
+        <input type="radio" name="attend" id="a-no" value="ご欠席"><label for="a-no">ご欠席</label>
+      </div>
+      <p class="err">ご出欠を選んでください</p>
+    </div>
+    <div class="field" data-field="name">
+      <label for="name">お名前<span class="req">必須</span></label>
+      <input type="text" id="name" name="name" autocomplete="name" placeholder="朝永 振一郎">
+      <p class="err">お名前を入力してください</p>
+    </div>
+    <div class="field" data-field="kana">
+      <label for="kana">フリガナ<span class="req">必須</span></label>
+      <input type="text" id="kana" name="kana" placeholder="トモナガ シンイチロウ">
+      <p class="err">フリガナを入力してください</p>
+    </div>
+    <div class="field" data-field="tel">
+      <label for="tel">電話番号<span class="req">必須</span></label>
+      <input type="tel" id="tel" name="tel" inputmode="tel" autocomplete="tel" placeholder="090-1234-5678">
+      <p class="err">電話番号を正しく入力してください</p>
+    </div>
+    <div class="field">
+      <label for="address">ご住所</label>
+      <input type="text" id="address" name="address" autocomplete="street-address" placeholder="〒040-0000 北海道函館市…">
+    </div>
+    <div class="field">
+      <label for="companion">同伴者のお名前（いらっしゃる場合）</label>
+      <input type="text" id="companion" name="companion" placeholder="お子さまの場合は年齢も">
+    </div>
+    <div class="field">
+      <label for="allergy">食物アレルギー・苦手な食べ物</label>
+      <input type="text" id="allergy" name="allergy" placeholder="例：えび かに">
+    </div>
+    <div class="field">
+      <label for="message">ふたりへのメッセージ</label>
+      <textarea id="message" name="message"></textarea>
+    </div>
+    <button type="submit" class="submit">送信する</button>
+    <p class="demo-note" id="send-err" style="display:none;color:#b5556a">送信できませんでした 通信環境をご確認のうえ もう一度お試しください</p>
+  </form>
+
+  <div class="thanks" id="thanks" role="status">
+    <p class="big">ありがとうございます</p>
+    <p id="thanks-msg">ご回答を受け付けました</p>
+    <p style="font-size:12px;color:var(--muted);margin-top:16px">内容を変更したい場合は 直接ご連絡ください</p>
+  </div>
+</section>
+
+<footer>
+  <p class="names"><span class="n1">Shu</span><span class="amp">&amp;</span><span class="n2">Momoko</span></p>
+  <p style="margin:8px 0 0">HAKODATE 2027</p>
+</footer>
+
+<script>
+(function(){
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function star(R, r, cx, cy, sy, rot){
+    var pts=[];
+    for (var k=0;k<10;k++){ var ang=-Math.PI/2+k*Math.PI/5+(rot||0); var rad=k%2?r:R; pts.push([cx+rad*Math.cos(ang), cy+rad*Math.sin(ang)*sy]); }
+    return pts;
+  }
+  var CX=600, CY=240, SY=0.42;
+  var K=window.innerWidth<520?0.82:1;
+  var ROT=13*Math.PI/180;
+  var moat=star(215*K,135*K,CX,CY,SY,ROT), fort=star(180*K,112*K,CX,CY,SY,ROT);
+  function ptsStr(p){ return p.map(function(q){return q[0].toFixed(1)+','+q[1].toFixed(1);}).join(' '); }
+  document.getElementById('moat').setAttribute('points', ptsStr(moat));
+  document.getElementById('fort').setAttribute('points', ptsStr(fort));
+  var ns='http://www.w3.org/2000/svg', tg=document.getElementById('trees');
+  var pinks=['#f6c6d0','#f2b3c2','#f9d9e0','#eea3b5','#fbe4e9'];
+  function blossom(x,y,big,scale){
+    var n=big?4:3; scale=scale||1;
+    for (var m=0;m<n;m++){
+      var c=document.createElementNS(ns,'ellipse');
+      c.setAttribute('cx',(x+(Math.random()-.5)*14).toFixed(1));
+      c.setAttribute('cy',(y+(Math.random()-.5)*6).toFixed(1));
+      var r=((big?7:5)+Math.random()*4)*scale;
+      c.setAttribute('rx',r.toFixed(1)); c.setAttribute('ry',(r*.7).toFixed(1));
+      c.setAttribute('fill',pinks[Math.floor(Math.random()*pinks.length)]);
+      tg.appendChild(c);
+    }
+  }
+  [moat,fort].forEach(function(poly,pi){
+    for (var e=0;e<10;e++){
+      var a=poly[e], b=poly[(e+1)%10];
+      var steps=pi?4:5;
+      for (var t=0;t<steps;t++){
+        var u=(t+Math.random()*.6)/steps;
+        var x=a[0]+(b[0]-a[0])*u, y=a[1]+(b[1]-a[1])*u;
+        if (pi===0){ x+=(x-CX)*0.04; y+=(y-CY)*0.06; }
+        blossom(x,y-4,y>CY);
+      }
+    }
+  });
+  for (var q=0;q<26;q++){ blossom(Math.random()*1200, 66+Math.random()*30, false, .8); }
+  function inside(px,py,poly){ var c=false; for (var i=0,j=poly.length-1;i<poly.length;j=i++){ var xi=poly[i][0],yi=poly[i][1],xj=poly[j][0],yj=poly[j][1]; if(((yi>py)!=(yj>py))&&(px<(xj-xi)*(py-yi)/(yj-yi)+xi)) c=!c; } return c; }
+  var placed=0, tries=0;
+  while (placed<110 && tries<2000){
+    tries++;
+    var fx=Math.random()*1200, fy=100+Math.random()*270;
+    var nearCenter=Math.abs(fx-CX)<520;
+    if (!nearCenter && Math.random()<.5) continue;
+    var inFort=inside(fx,fy,fort), inMoat=inside(fx,fy,moat);
+    if (inMoat && !inFort) continue;
+    if (inFort && Math.random()<.7) continue;
+    var depth=0.6+(fy-100)/270*0.7;
+    var grp=Math.random()<.35?2:1;
+    for (var gq=0;gq<grp;gq++) blossom(fx+gq*12, fy+gq*3, false, depth*(.6+Math.random()*.5));
+    placed++;
+  }
+
+  var cv = document.getElementById('petals');
+  var ctx = cv.getContext('2d');
+  var petals = [];
+  function size(){ cv.width = cv.offsetWidth * devicePixelRatio; cv.height = cv.offsetHeight * devicePixelRatio; }
+  size(); window.addEventListener('resize', size);
+  for (var j = 0; j < 45; j++) petals.push({x:Math.random(), y:Math.random(), r:Math.random()*4+4, s:Math.random()*0.0009+0.0005, d:Math.random()*Math.PI*2, rot:Math.random()*Math.PI*2, vr:(Math.random()-.5)*0.04, c:pinks[j%pinks.length]});
+  function drawPetal(p){
+    var x=p.x*cv.width, y=p.y*cv.height, r=p.r*devicePixelRatio;
+    ctx.save(); ctx.translate(x,y); ctx.rotate(p.rot); ctx.scale(1, 0.6+0.4*Math.abs(Math.sin(p.d*1.5)));
+    ctx.fillStyle=p.c; ctx.globalAlpha=.9;
+    ctx.beginPath(); ctx.moveTo(0,-r);
+    ctx.bezierCurveTo(r*.9,-r*.6, r*.7,r*.6, 0,r);
+    ctx.bezierCurveTo(-r*.7,r*.6, -r*.9,-r*.6, 0,-r);
+    ctx.fill();
+    ctx.globalCompositeOperation='destination-out';
+    ctx.beginPath(); ctx.moveTo(-r*.18,-r*1.02); ctx.lineTo(0,-r*.72); ctx.lineTo(r*.18,-r*1.02); ctx.fill();
+    ctx.restore();
+  }
+  function draw(){
+    ctx.clearRect(0,0,cv.width,cv.height);
+    petals.forEach(function(p){
+      if (!reduce) { p.y += p.s; p.d += 0.015; p.x += Math.sin(p.d) * 0.0012 + 0.0003; p.rot += p.vr; if (p.y > 1.03 || p.x > 1.05) { p.y = -0.03; p.x = Math.random()*0.9; } }
+      drawPetal(p);
+    });
+    if (!reduce) requestAnimationFrame(draw);
+  }
+  draw();
+
+  var target = new Date('2027-03-05T12:00:00+09:00').getTime();
+  function tick(){
+    var ms = Math.max(0, target - Date.now());
+    document.getElementById('cd-d').textContent = Math.floor(ms / 864e5);
+    document.getElementById('cd-h').textContent = Math.floor(ms % 864e5 / 36e5);
+    document.getElementById('cd-m').textContent = Math.floor(ms % 36e5 / 6e4);
+  }
+  tick(); setInterval(tick, 30000);
+
+  var io = new IntersectionObserver(function(es){ es.forEach(function(e){ if (e.isIntersecting) { e.target.classList.add('show'); io.unobserve(e.target); } }); }, {threshold:.15});
+  document.querySelectorAll('.fade').forEach(function(el){ io.observe(el); });
+
+  var form = document.getElementById('rsvp-form');
+  function setInvalid(name, bad){ form.querySelector('[data-field="'+name+'"]').classList.toggle('invalid', bad); }
+  form.addEventListener('input', function(e){
+    var f = e.target.closest('.field'); if (f) f.classList.remove('invalid');
+  });
+  form.addEventListener('change', function(e){
+    var f = e.target.closest('.field'); if (f) f.classList.remove('invalid');
+  });
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    var attend = form.querySelector('input[name=attend]:checked');
+    var name = form.name.value.trim(), kana = form.kana.value.trim();
+    var tel = form.tel.value.replace(/[０-９]/g,function(c){return String.fromCharCode(c.charCodeAt(0)-0xFEE0);}).replace(/[ー－‐−]/g,'-').trim();
+    var telOk = /^\+?[0-9-()\s]+$/.test(tel) && tel.replace(/[^0-9]/g,'').length >= 10 && tel.replace(/[^0-9]/g,'').length <= 13;
+    form.tel.value = tel;
+    setInvalid('attend', !attend); setInvalid('name', !name); setInvalid('kana', !kana); setInvalid('tel', !telOk);
+    if (!attend || !name || !kana || !telOk) { form.querySelector('.invalid').scrollIntoView({behavior:'smooth', block:'center'}); return; }
+    var FORM_URL = 'https://docs.google.com/forms/d/e/1FAIpQLScSq3uCWiRP1Q6N_cdNQ3oAkIwo4LKtxeazePhvjydkFXyf7Q/formResponse';
+    var data = new URLSearchParams();
+    data.append('entry.899518695', attend.value);
+    data.append('entry.202738750', name);
+    data.append('entry.267132450', kana);
+    data.append('entry.1107107671', tel);
+    data.append('entry.1468847580', form.address.value.trim());
+    data.append('entry.1522296086', form.companion.value.trim());
+    data.append('entry.2085533832', form.allergy.value.trim());
+    data.append('entry.1313233215', form.message.value.trim());
+    var btn = form.querySelector('.submit'), errEl = document.getElementById('send-err');
+    btn.disabled = true; btn.textContent = '送信中…'; errEl.style.display = 'none';
+    fetch(FORM_URL, {method:'POST', mode:'no-cors', body:data}).then(function(){
+      showThanks();
+    }).catch(function(){
+      btn.disabled = false; btn.textContent = '送信する'; errEl.style.display = 'block';
+    });
+    function showThanks(){
+    var msg = document.getElementById('thanks-msg');
+    msg.textContent = attend.value === 'ご出席'
+      ? name + ' 様 当日お会いできるのを楽しみにしています'
+      : name + ' 様 ご連絡ありがとうございます またお会いできる日を楽しみにしています';
+    form.style.display = 'none';
+    document.getElementById('thanks').style.display = 'block';
+    document.getElementById('thanks').scrollIntoView({behavior:'smooth', block:'center'});
+    }
+  });
+})();
+</script>
+</body>
+</html>
